@@ -1,0 +1,59 @@
+name: finance_portfolio_app
+description: "A premium cross-platform Finance Portfolio Management App for iOS and Android."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Icons and Fonts
+  cupertino_icons: ^1.0.6
+  google_fonts: ^6.2.1
+
+  # State Management & DI
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Network & Cache
+  dio: ^5.4.3+1
+  flutter_secure_storage: ^9.0.0
+
+  # Data visualization / Charts
+  fl_chart: ^0.66.0
+
+  # Local Reminders
+  flutter_local_notifications: ^17.0.0
+  timezone: ^0.9.2
+
+  # Date formats
+  intl: ^0.19.0
+  pdf: ^3.12.0
+  printing: ^5.14.3
+  path_provider: ^2.1.6
+  local_auth: ^3.0.1
+  shared_preferences: ^2.5.5
+  file_saver: ^0.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  build_runner: ^2.4.9
+  riverpod_generator: ^2.3.9
+  flutter_launcher_icons: ^0.13.1
+
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon.png"
+  min_sdk_android: 21
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/

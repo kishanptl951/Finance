@@ -1,0 +1,35 @@
+from typing import AsyncGenerator
+from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
+from sqlalchemy.orm import declarative_base
+from app.core.config import settings
+
+# Create async engine
+engine = create_async_engine(
+    settings.async_database_url,
+    echo=settings.DEBUG,
+    pool_pre_ping=True,
+    pool_recycle=3600,       # Recycle connections before MySQL wait_timeout
+    pool_size=10,            # Base pool size
+    max_overflow=20,         # Allow burst connections
+)
+
+# Async session factory
+AsyncSessionLocal = async_sessionmaker(
+    bind=engine,
+    class_=AsyncSession,
+    expire_on_commit=False,
+)
+
+Base = declarative_base()
+
+async def get_db() -> AsyncGenerator[AsyncSession, None]:
+    """Dependency to get async database session."""
+    async with AsyncSessionLocal() as session:
+        try:
+            yield session
+            await session.commit()
+        except Exception:
+            await session.rollback()
+            raise
+        finally:
+            await session.close()

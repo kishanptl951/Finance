@@ -1,0 +1,49 @@
+# OS & Editor generated files
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+.idea/
+.vscode/
+*.iml
+.system_cache/
+
+# Environment and Secrets
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+backend/venv/
+*.db
+*.sqlite
+*.sqlite3
+
+# Flutter / Dart / Web / Mobile Build Artifacts
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+frontend/build/
+frontend/.dart_tool/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/.pub-cache/
+frontend/.pub/
+frontend/analyze_output.txt
+frontend/android/app/debug
+frontend/android/app/profile
+frontend/android/app/release
+
+# Logs
+*.log
